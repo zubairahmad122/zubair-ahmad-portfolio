@@ -67,7 +67,9 @@ function ProjectVisual({ project }: { project: Project }) {
       <div className="relative aspect-[1920/925] overflow-hidden rounded-lg border border-[var(--color-border)] bg-[#121212] shadow-[0_16px_40px_rgba(21,27,42,0.12)]">
         <Image src={project.shot.src} alt={project.shot.alt} fill sizes="(min-width: 1024px) 46vw, 92vw" priority className="object-cover" />
       </div>
-      <ProjectMedia project={project} />
+      <div className="hidden md:block">
+        <ProjectMedia project={project} />
+      </div>
     </div>
   )
 }
@@ -147,6 +149,9 @@ export default function SelectedWork() {
                       </a>
                     ))}
                   </div>
+                )}
+                {project.linkNote && (
+                  <p className="mt-3 max-w-xl text-[12px] leading-relaxed text-[var(--color-text-muted)]">{project.linkNote}</p>
                 )}
               </div>
 

@@ -17,6 +17,7 @@ export type Project = {
   media: ProjectMedia
   shot?: { src: string; alt: string }
   links?: { href: string; label: string }[]
+  linkNote?: string
 }
 
 export const projects: Project[] = [
@@ -50,6 +51,7 @@ export const projects: Project[] = [
     },
     shot: { src: '/projects/agent-adda/chat.webp', alt: 'Agent Adda chat interface with model picker, sidebar and prompt box' },
     links: [{ href: 'https://www.loom.com/share/b48fa8b039584c26ba7b235afd741c94', label: 'Watch demo video' }],
+    linkNote: 'Live access on request. The public demo is limited to control AI API costs.',
   },
   {
     slug: 'engrave-me-now',
@@ -71,6 +73,7 @@ export const projects: Project[] = [
       src: '/projects/engrave-me-now/hero.webp',
       alt: 'Engrave Me Now ordering platform homepage',
     },
+    links: [{ href: 'https://www.engravemenow.com/', label: 'Live site' }],
   },
   {
     slug: 'stache-cups',
@@ -142,12 +145,6 @@ export const projects: Project[] = [
 ]
 
 export const moreWork = [
-  {
-    name: 'ZUBZEN Store',
-    description: 'Personal full-stack e-commerce app: React storefront, Express API and MongoDB.',
-    href: 'https://ecommerce-fronted-psi.vercel.app/',
-    label: 'Live storefront',
-  },
   {
     name: 'LineSkip CRM Dashboard',
     description: 'Restaurant CRM dashboard front end in React, covering customers, campaigns and loyalty.',

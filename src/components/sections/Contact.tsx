@@ -1,12 +1,11 @@
 import { ArrowUpRight, Download } from 'lucide-react'
-import { person, siteUrl } from '../../lib/site'
+import { person } from '../../lib/site'
 import SectionHeader from '../layout/SectionHeader'
 
 const channels = [
   { label: 'Email', value: person.email, href: `mailto:${person.email}`, external: false },
   { label: 'Phone', value: person.phoneDisplay, href: `tel:${person.phoneHref}`, external: false },
   { label: 'LinkedIn', value: '/in/zubairahmad-dev', href: person.linkedin, external: true },
-  { label: 'Portfolio', value: 'zubair-ahm-portfolio.vercel.app', href: siteUrl, external: true },
 ]
 
 export default function Contact() {
@@ -44,12 +43,12 @@ export default function Contact() {
           </div>
 
           <div className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-[var(--color-border)] bg-[var(--color-border)] shadow-[0_18px_48px_rgba(21,27,42,0.06)] sm:grid-cols-2">
-            {channels.map(channel => (
+            {channels.map((channel, i) => (
               <a
                 key={channel.label}
                 href={channel.href}
                 {...(channel.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                className="group flex min-h-[132px] flex-col justify-between gap-6 bg-[#fbfaf6] p-5 transition-colors hover:bg-[#f0f3ff] lg:p-6"
+                className={`group flex min-h-[132px] flex-col justify-between gap-6 bg-[#fbfaf6] p-5 transition-colors hover:bg-[#f0f3ff] lg:p-6 ${i === channels.length - 1 && channels.length % 2 === 1 ? 'sm:col-span-2' : ''}`}
               >
                 <span className="flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--color-text-muted)]">
                   {channel.label}

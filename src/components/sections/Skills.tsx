@@ -16,7 +16,7 @@ export default function Skills() {
           {skills.map(category => (
             <div
               key={category.title}
-              className={`flex flex-col p-6 transition-colors duration-300 hover:bg-[#f0f3ff] sm:last:odd:col-span-2 lg:p-7 lg:last:col-span-3 ${category.primary ? 'bg-[#fbfaf6]' : 'bg-[#f5f3ed]'}`}
+              className={`flex flex-col p-6 transition-colors duration-300 hover:bg-[#f0f3ff] lg:p-7 ${category.title === 'Tools and infrastructure' ? 'sm:col-span-2 lg:col-span-3' : ''} ${category.primary ? 'bg-[#fbfaf6]' : 'bg-[#f5f3ed]'}`}
             >
               <div className="flex items-center justify-between gap-3">
                 <h3 className="font-mono text-[11px] uppercase tracking-[0.13em] text-[var(--color-text-secondary)]">
