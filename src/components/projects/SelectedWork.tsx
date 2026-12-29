@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import { ArrowUpRight } from 'lucide-react'
 import { moreWork, projects, type Project } from '../../data/projects'
+import AgentAddaArchitecture from './AgentAddaArchitecture'
 import SectionHeader from '../layout/SectionHeader'
 
 function ProjectMedia({ project }: { project: Project }) {
@@ -14,7 +15,7 @@ function ProjectMedia({ project }: { project: Project }) {
               index === 1 ? 'translate-y-8' : ''
             }`}
           >
-            <Image src={screen.src} alt={screen.alt} fill sizes="(min-width: 1024px) 172px, 40vw" className="object-cover object-top" />
+            <Image src={screen.src} alt={screen.alt} fill sizes="(min-width: 1024px) 172px, 40vw" loading="eager" className="object-cover object-top" />
           </div>
         ))}
       </div>
@@ -53,7 +54,7 @@ function ProjectMedia({ project }: { project: Project }) {
         alt={project.media.alt}
         fill
         sizes="(min-width: 1024px) 46vw, 92vw"
-        priority={project.flagship}
+        loading="eager"
         className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.025]"
       />
     </div>
@@ -61,15 +62,13 @@ function ProjectMedia({ project }: { project: Project }) {
 }
 
 function ProjectVisual({ project }: { project: Project }) {
-  if (!project.shot) return <ProjectMedia project={project} />
+  if (project.slug !== 'agent-adda' || project.media.kind !== 'screenshot') return <ProjectMedia project={project} />
   return (
-    <div className="flex flex-col gap-5">
-      <div className="relative aspect-[1920/925] overflow-hidden rounded-lg border border-[var(--color-border)] bg-[#121212] shadow-[0_16px_40px_rgba(21,27,42,0.12)]">
-        <Image src={project.shot.src} alt={project.shot.alt} fill sizes="(min-width: 1024px) 46vw, 92vw" priority className="object-cover" />
+    <div className="flex flex-col gap-6">
+      <div className="relative aspect-[1650/921] overflow-hidden rounded-lg border border-[var(--color-border)] bg-[#f0f0f0] shadow-[0_16px_40px_rgba(21,27,42,0.12)]">
+        <Image src={project.media.src} alt={project.media.alt} fill sizes="(min-width: 1024px) 46vw, 92vw" loading="eager" className="object-cover" />
       </div>
-      <div className="hidden md:block">
-        <ProjectMedia project={project} />
-      </div>
+      <AgentAddaArchitecture />
     </div>
   )
 }
@@ -90,9 +89,9 @@ export default function SelectedWork() {
             <article
               key={project.slug}
               id={project.slug}
-              className="grid scroll-mt-28 gap-9 border-t border-[var(--color-border)] py-12 first:border-t-0 first:pt-0 lg:grid-cols-[0.86fr_1.14fr] lg:items-center lg:gap-16 lg:py-[4.5rem]"
+              className={`grid scroll-mt-28 gap-9 border-t border-[var(--color-border)] py-12 first:border-t-0 first:pt-0 lg:grid-cols-[0.86fr_1.14fr] lg:gap-x-16 lg:gap-y-0 lg:py-[4.5rem] ${project.cta ? 'lg:grid-rows-[auto_1fr] lg:items-start' : 'lg:items-center'}`}
             >
-              <div className="flex flex-col">
+              <div className="flex flex-col lg:col-start-1 lg:row-start-1">
                 <div className="flex flex-wrap items-center gap-2.5 font-mono text-[10px] tracking-[0.12em] text-[var(--color-text-muted)] uppercase">
                   <span className="text-[var(--color-accent)]">{String(index + 1).padStart(2, '0')}</span>
                   <span aria-hidden="true">/</span>
@@ -155,7 +154,21 @@ export default function SelectedWork() {
                 )}
               </div>
 
-              <div className="lg:pt-2">
+              {project.cta && (
+                <div className="order-last flex flex-col items-start gap-3 lg:order-none lg:col-start-1 lg:row-start-2 lg:pt-8">
+                  <a
+                    href={project.cta.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary gap-2 text-[13px] uppercase tracking-[0.06em]"
+                  >
+                    {project.cta.label} <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                  <p className="max-w-sm text-[13px] leading-relaxed text-[var(--color-text-muted)]">{project.cta.note}</p>
+                </div>
+              )}
+
+              <div className={`lg:pt-2 ${project.cta ? 'lg:col-start-2 lg:row-span-2 lg:row-start-1' : ''}`}>
                 <ProjectVisual project={project} />
               </div>
             </article>

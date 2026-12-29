@@ -15,9 +15,9 @@ export type Project = {
   note?: string
   stack: string[]
   media: ProjectMedia
-  shot?: { src: string; alt: string }
   links?: { href: string; label: string }[]
   linkNote?: string
+  cta?: { href: string; label: string; note: string }
 }
 
 export const projects: Project[] = [
@@ -29,7 +29,7 @@ export const projects: Project[] = [
     year: '2026',
     flagship: true,
     summary:
-      'A chat app where a LangGraph agent orchestrates Gemini or Grok, searches the live web when it needs to, and remembers what matters about you across conversations through a separate memory agent.',
+      'An AI chat platform where a LangGraph agent orchestrates Gemini and Grok, uses live web search when needed, and maintains useful context through a separate long-term memory agent.',
     highlights: [
       'Two agents, two jobs: a chat agent calls tools and live web search; a separate agent extracts facts worth remembering.',
       'Search results are fed back into the same run, so the model continues its answer from retrieved information and streams it token by token.',
@@ -37,21 +37,17 @@ export const projects: Project[] = [
       'Long-term RAG memory: Gemini embeddings stored in pgvector, with the five closest saved facts retrieved for each response.',
       'Better Auth sign-in (email, Google, GitHub), Prisma, private user threads, and profile and memory controls.',
     ],
-    stack: ['Next.js', 'React', 'TypeScript', 'LangGraph', 'LangChain', 'Gemini', 'Grok', 'PostgreSQL', 'pgvector', 'Prisma', 'Better Auth'],
+    stack: ['Next.js', 'TypeScript', 'LangGraph', 'LangChain', 'Gemini', 'PostgreSQL', 'pgvector'],
     media: {
-      kind: 'diagram',
-      title: 'How one message flows',
-      steps: [
-        { label: 'Chat agent', detail: 'LangGraph orchestrates Gemini or Grok and decides when to call tools.' },
-        { label: 'Live web search', detail: 'Results return into the same run; the answer streams token by token.' },
-        { label: 'Memory agent', detail: 'A separate agent extracts facts worth remembering from the conversation.' },
-        { label: 'pgvector recall', detail: 'Gemini embeddings; the five closest saved facts inform each reply.' },
-        { label: 'PostgreSQL checkpointer', detail: 'Conversation state is restored by thread ID, not by resending history.' },
-      ],
+      kind: 'screenshot',
+      src: '/projects/agent-adda/chat-ui.webp',
+      alt: 'Agent Adda chat interface with model picker, sidebar and prompt box',
     },
-    shot: { src: '/projects/agent-adda/chat.webp', alt: 'Agent Adda chat interface with model picker, sidebar and prompt box' },
-    links: [{ href: 'https://www.loom.com/share/b48fa8b039584c26ba7b235afd741c94', label: 'Watch demo video' }],
-    linkNote: 'Live access on request. The public demo is limited to control AI API costs.',
+    cta: {
+      href: 'https://www.loom.com/share/7fe20cf4c813411f80dbef366c997a84',
+      label: 'Watch 2-Minute Demo',
+      note: 'Live access available on request due to API usage limits.',
+    },
   },
   {
     slug: 'engrave-me-now',

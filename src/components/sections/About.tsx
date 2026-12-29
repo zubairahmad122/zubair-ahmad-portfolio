@@ -26,6 +26,7 @@ export default function About() {
               src="/portrait.webp"
               alt="Portrait of Zubair Ahmad"
               fill
+              loading="eager"
               sizes="(min-width: 1024px) 420px, 90vw"
               className="object-cover contrast-[1.04] transition-transform duration-700 ease-out hover:scale-[1.025]"
             />
